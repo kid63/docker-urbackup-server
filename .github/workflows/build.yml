@@ -27,7 +27,7 @@ jobs:
         timeout-minutes: 12
         run: |
           sudo modprobe fuse
-          docker run --rm -i --device /dev/fuse --cap-add SYS_ADMIN \
+          docker run --rm -i --network none --security-opt apparmor=unconfined --device /dev/fuse --cap-add SYS_ADMIN \
             -e LIBGUESTFS_BACKEND_SETTINGS=force_tcg \
             --entrypoint /bin/sh "$IMAGE:latest" -s < test-mount.sh
       - name: Publish tested image
