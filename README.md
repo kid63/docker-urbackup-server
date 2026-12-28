@@ -25,3 +25,7 @@ sudo docker run --rm -i --device /dev/fuse --cap-add SYS_ADMIN \
 ```
 
 For rollback restore the prior stack and pinned image, keeping the data mounts. If a server upgrade migrated the database, restore its matching backup before starting the older version.
+
+## FUSE permissions
+
+The first CI run failed at the FUSE mount with permission denied. The offline test container now runs with AppArmor unconfined and no network or host data mounts. The Compose override keeps the host's default profile. If the local test fails, inspect the host audit log with `sudo journalctl -k -g 'apparmor="DENIED"'`. For a confirmed denial, use a dedicated AppArmor profile allowing the required FUSE mount and unmount operations. Avoid disabling confinement on the production server.
