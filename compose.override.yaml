@@ -1,0 +1,11 @@
+# Merge with the existing server stack. Keep the existing volumes and network.
+services:
+  urbackup-server:
+    image: ghcr.io/kid63/docker-urbackup-server:latest
+    cap_add:
+      - SYS_ADMIN
+    devices:
+      - /dev/fuse:/dev/fuse
+      - /dev/kvm:/dev/kvm
+    group_add:
+      - "${KVM_GID:?Set KVM_GID to the numeric group of /dev/kvm}"
